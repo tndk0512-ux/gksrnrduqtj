@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POSTLINE KOREA — 이미지에서 엽서로</title>
+<style>
+:root{--bg:#f7f5f3;--paper:#fff;--ink:#252321;--muted:#827d78;--line:#e8e3df;--accent:#b56c83;--accent2:#f4e6eb;--dark:#292624}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Pretendard","Noto Sans KR",Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+.top{height:62px;border-bottom:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1180px)/2));}
+.brand{font-weight:900;letter-spacing:2px;font-size:17px}.brand span{color:var(--accent)}.top small{font-size:10px;letter-spacing:2px;color:var(--muted)}
+.hero{max-width:1180px;margin:0 auto;padding:55px 24px 32px;display:flex;align-items:end;justify-content:space-between;gap:20px}
+.kicker{font-size:10px;letter-spacing:3px;color:var(--accent);font-weight:800}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.12;letter-spacing:-2.5px;margin:13px 0 12px;font-weight:850}
+h1 em{font-style:normal;color:var(--accent)}.hero p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}
+.stamp{border:1px solid #d8d0ca;padding:14px 17px;min-width:145px;text-align:center;transform:rotate(2deg);background:#fff}
+.stamp b{display:block;font-size:18px;letter-spacing:1px}.stamp span{font-size:9px;letter-spacing:2px;color:var(--muted)}
+main{max-width:1180px;margin:0 auto;padding:0 24px 70px}
+.workspace{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:stretch}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:22px}
+.section-title{font-size:12px;letter-spacing:1.4px;font-weight:850;margin:0 0 17px;display:flex;align-items:center;justify-content:space-between}
+.section-title span{color:var(--muted);font-size:10px;font-weight:500;letter-spacing:0}
+.drop{border:1px dashed #cfc5bf;background:#faf9f7;min-height:178px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;cursor:pointer;transition:.2s}
+.drop.drag,.drop:hover{border-color:var(--accent);background:#fcf5f7}.plus{width:34px;height:34px;border:1px solid #d9d0ca;border-radius:50%;display:grid;place-items:center;font-size:22px;color:var(--accent);margin-bottom:10px}
+.drop b{font-size:13px}.drop small{font-size:10px;color:var(--muted);margin-top:7px;line-height:1.6}
+.drop input{display:none}
+.upload-name{font-size:11px;color:var(--accent);margin-top:10px;word-break:break-all}
+.mode-wrap{margin-top:21px}.mode-label{font-size:11px;font-weight:800;margin-bottom:10px}
+.modes{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+.mode{background:#fff;border:0;padding:12px 8px;text-align:left;color:var(--muted);font-size:11px}
+.mode b{display:block;color:var(--ink);font-size:12px;margin-bottom:5px}.mode.active{background:var(--accent2);box-shadow:inset 0 -2px var(--accent);color:#785062}
+.mode.active b{color:#71445a}
+.note{font-size:10px;color:var(--muted);line-height:1.65;margin:10px 0 0}
+.controls{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.control{margin:13px 0}.control label{font-size:11px;display:flex;justify-content:space-between;margin-bottom:8px}.control output{color:var(--accent);font-weight:800}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.check{display:flex;gap:9px;align-items:center;font-size:11px;margin:16px 0}.check input{accent-color:var(--accent)}
+.btn{border:0;padding:13px 15px;font-size:11px;font-weight:800;letter-spacing:.3px}
+.btn.primary{background:var(--dark);color:#fff;width:100%}.btn.primary:hover{background:#51413f}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.btn.outline{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.preview-card{padding:22px;display:flex;flex-direction:column;min-width:0}
+.preview-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.preview-top .section-title{margin:0}.size-pill{font-size:9px;border:1px solid var(--line);padding:7px 9px;color:var(--muted);letter-spacing:1px}
+.preview-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:13px;flex:1}
+.preview-box{min-width:0}.preview-label{font-size:10px;letter-spacing:1px;color:var(--muted);margin:0 0 8px}
+.image-stage{background:#f1efed;border:1px solid var(--line);min-height:330px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:12px}
+.image-stage img{max-width:100%;max-height:390px;object-fit:contain;display:block}
+.empty{font-size:11px;color:#a29b96;text-align:center;line-height:1.8}.empty strong{display:block;font-size:27px;font-weight:300;margin-bottom:8px;color:#c4bdb8}
+.postcard-stage{background:#efedeb;min-height:330px;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden}
+.postcard{width:100%;aspect-ratio:148/100;background:#fff;box-shadow:0 5px 22px #31251d20;display:flex;align-items:center;justify-content:center;position:relative;padding:3.5%}
+.postcard canvas{width:100%;height:100%;object-fit:contain}
+.postcard .placeholder{font-size:11px;color:#b2aaa4;text-align:center;line-height:1.8}
+.status{font-size:10px;color:var(--muted);margin-top:13px;min-height:17px}
+footer{border-top:1px solid var(--line);padding:22px 24px;text-align:center;color:#99918b;font-size:10px;letter-spacing:.5px}
+.spinner{display:inline-block;width:12px;height:12px;border:2px solid #ddd;border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle;margin-right:7px}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:850px){.hero{padding-top:35px}.stamp{display:none}.workspace{grid-template-columns:1fr}.preview-grid{grid-template-columns:1fr 1fr}.image-stage,.postcard-stage{min-height:230px}}
+@media(max-width:520px){.hero{padding-left:17px;padding-right:17px}main{padding-left:14px;padding-right:14px}.preview-grid{grid-template-columns:1fr}.image-stage,.postcard-stage{min-height:220px}.top{padding:0 17px}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="brand">POST<span>LINE</span> KOREA</div><small>CREATIVE PRINT STUDIO</small></nav>
+<header class="hero">
+ <div><div class="kicker">IMAGE TO POSTCARD STUDIO</div><h1>한 장의 사진,<br><em>한 장의 라인아트.</em></h1><p>한국의 풍경과 문화를 깨끗한 선으로 재해석하고<br>나만의 프린트 엽서로 완성하세요.</p></div>
+ <div class="stamp"><b>148 × 100</b><span>PRINT READY POSTCARD</span></div>
+</header>
+<main><div class="workspace">
+ <section class="card">
+  <h2 class="section-title">작업 공간 <span>01 / UPLOAD</span></h2>
+  <label class="drop" id="dropZone" for="fileInput"><div class="plus">＋</div><b>이미지를 선택하거나 끌어다 놓으세요</b><small>JPG · PNG · WEBP · 최대 20MB<br>한옥, 궁궐, 전통문양, 한국풍 풍경 추천</small><input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp"></label>
+  <div id="fileName" class="upload-name"></div>
+  <div class="mode-wrap"><div class="mode-label">변환 방식</div><div class="modes">
+   <button class="mode active" id="freeMode"><b>무료 변환</b>브라우저 처리 · API 키 불필요</button>
+   <button class="mode" id="aiMode"><b>AI 변환</b>이미지 재해석 · API 사용료 발생</button>
+  </div><p class="note" id="modeNote">사진이 기기 안에서 처리됩니다. 서버 전송이나 API 비용 없이 윤곽선을 추출합니다.</p></div>
+  <div class="controls" id="freeControls">
+   <div class="control"><label>선의 강도 <output id="strengthOut">55</output></label><input id="strength" type="range" min="10" max="100" value="55"></div>
+   <div class="control"><label>디테일 <output id="detailOut">60</output></label><input id="detail" type="range" min="10" max="100" value="60"></div>
+  </div>
+  <div class="controls" id="aiControls" hidden>
+   <div class="control"><label>라인아트 스타일</label><select id="style" style="width:100%;padding:11px;border:1px solid var(--line);background:white;font-size:11px"><option value="정교하고 깔끔한 검은색 윤곽선, 컬러와 회색 음영 없는 컬러링북 스타일">깔끔한 기본 선화</option><option value="한국 전통 민화에서 영감을 받은 섬세한 장식 선화, 원본 구도 유지">한국 민화풍 선화</option><option value="건축 도면처럼 정밀하고 얇은 선, 한옥과 전통 건축의 구조 디테일 강조">전통 건축 드로잉</option><option value="간결하고 미니멀한 연속 윤곽선, 불필요한 작은 디테일 제거">미니멀 라인아트</option></select></div>
+   <div class="control"><label>추가 요청 (선택)</label><input id="promptExtra" type="text" placeholder="예: 기와와 창살 무늬를 자세히 표현" style="width:100%;padding:11px;border:1px solid var(--line);font-size:11px"></div>
+   <p class="note">AI 변환은 서버의 OpenAI API 키를 사용합니다. API 사용료가 발생할 수 있습니다.</p>
+  </div>
+  <label class="check"><input id="bleed" type="checkbox" checked> 3mm 재단 여백 가이드 포함</label>
+  <button class="btn primary" id="convertBtn" disabled>이미지를 업로드해 주세요</button>
+  <div class="btn-row"><button class="btn outline" id="pngBtn" disabled>PNG 다운로드</button><button class="btn outline" id="pdfBtn" disabled>PDF 다운로드</button></div>
+  <div class="status" id="status">이미지를 업로드하면 시작할 수 있어요.</div>
+ </section>
+ <section class="card preview-card">
+  <div class="preview-top"><h2 class="section-title">엽서 미리보기 <span>02 / PREVIEW</span></h2><div class="size-pill">148 × 100 MM</div></div>
+  <div class="preview-grid">
+   <div class="preview-box"><div class="preview-label">원본 이미지 · ORIGINAL</div><div class="image-stage" id="originalStage"><div class="empty"><strong>＋</strong>원본 이미지를<br>업로드해 주세요</div></div></div>
+   <div class="preview-box"><div class="preview-label">라인아트 엽서 · POSTCARD</div><div class="postcard-stage"><div class="postcard" id="postcard"><div class="placeholder">변환 결과가<br>여기에 표시됩니다</div></div></div></div>
+  </div>
+  <p class="note">완성된 엽서는 148 × 100mm 비율로 저장됩니다. 인쇄 시 실제 크기와 재단 여백을 확인해 주세요.</p>
+ </section>
+</div></main>
+<footer>POSTLINE KOREA © 2026 · 사진에서 선으로, 선에서 새로운 기억으로.</footer>
+<script>
+const $=id=>document.getElementById(id);
+let sourceFile=null,sourceUrl=null,resultCanvas=null,mode='free';
+const fileInput=$('fileInput'),drop=$('dropZone');
+function setStatus(t,loading=false){$('status').innerHTML=(loading?'<span class="spinner"></span>':'')+t}
+function setMode(next){mode=next;$('freeMode').classList.toggle('active',mode==='free');$('aiMode').classList.toggle('active',mode==='ai');$('freeControls').hidden=mode!=='free';$('aiControls').hidden=mode!=='ai';$('modeNote').textContent=mode==='free'?'사진이 기기 안에서 처리됩니다. 서버 전송이나 API 비용 없이 윤곽선을 추출합니다.':'AI가 원본의 형태와 한국적 디테일을 분석해 선화로 재해석합니다. 서버에 이미지가 전송되며 API 사용료가 발생할 수 있습니다.';$('convertBtn').textContent=mode==='free'?'무료 라인아트 생성하기':'AI 라인아트 생성하기'}
+$('freeMode').onclick=()=>setMode('free');$('aiMode').onclick=()=>setMode('ai');
+$('strength').oninput=e=>$('strengthOut').textContent=e.target.value;$('detail').oninput=e=>$('detailOut').textContent=e.target.value;
+function loadFile(file){if(!file)return;if(!/^image\/(png|jpeg|webp)$/.test(file.type)){alert('JPG, PNG, WEBP 이미지 파일만 업로드할 수 있습니다.');return}if(file.size>20*1024*1024){alert('파일 크기는 20MB 이하로 선택해 주세요.');return}sourceFile=file;if(sourceUrl)URL.revokeObjectURL(sourceUrl);sourceUrl=URL.createObjectURL(file);$('fileName').textContent=file.name;$('originalStage').innerHTML='';const im=new Image();im.src=sourceUrl;im.onload=()=>{$('originalStage').appendChild(im)};$('convertBtn').disabled=false;$('convertBtn').textContent=mode==='free'?'무료 라인아트 생성하기':'AI 라인아트 생성하기';$('pngBtn').disabled=true;$('pdfBtn').disabled=true;setStatus('이미지가 준비되었습니다. 변환 방식을 선택해 주세요.')}
+fileInput.onchange=e=>loadFile(e.target.files[0]);
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));
+drop.addEventListener('drop',e=>loadFile(e.dataTransfer.files[0]));
+function showResult(c){resultCanvas=c;$('postcard').innerHTML='';$('postcard').appendChild(c);$('pngBtn').disabled=false;$('pdfBtn').disabled=false;setStatus('라인아트 엽서가 완성되었습니다. PNG 또는 PDF로 저장하세요.')}
+function freeConvert(){const im=new Image();im.onload=()=>{const w=1200,h=Math.round(w*100/148),pad=36;const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,w,h);const scale=Math.min((w-pad*2)/im.width,(h-pad*2)/im.height),iw=im.width*scale,ih=im.height*scale,ox=(w-iw)/2,oy=(h-ih)/2;const tmp=document.createElement('canvas');tmp.width=Math.max(1,Math.round(iw));tmp.height=Math.max(1,Math.round(ih));const t=tmp.getContext('2d',{willReadFrequently:true});t.drawImage(im,0,0,tmp.width,tmp.height);const d=t.getImageData(0,0,tmp.width,tmp.height),a=d.data,gray=new Float32Array(tmp.width*tmp.height);for(let i=0,j=0;i<a.length;i+=4,j++)gray[j]=.299*a[i]+.587*a[i+1]+.114*a[i+2];const out=t.createImageData(tmp.width,tmp.height),o=out.data,threshold=Number($('strength').value)*1.05+12,detail=Number($('detail').value)/60;for(let y=1;y<tmp.height-1;y++)for(let xx=1;xx<tmp.width-1;xx++){const i=y*tmp.width+xx,gx=-gray[i-tmp.width-1]+gray[i-tmp.width+1]-2*gray[i-1]+2*gray[i+1]-gray[i+tmp.width-1]+gray[i+tmp.width+1],gy=-gray[i-tmp.width-1]-2*gray[i-tmp.width]-gray[i-tmp.width+1]+gray[i+tmp.width-1]+2*gray[i+tmp.width]+gray[i+tmp.width+1],mag=Math.hypot(gx,gy),v=mag>threshold/detail?0:255,j=i*4;o[j]=o[j+1]=o[j+2]=v;o[j+3]=255}t.putImageData(out,0,0);x.drawImage(tmp,ox,oy);drawBleed(x,w,h);showResult(c)};im.src=sourceUrl}
+function drawBleed(x,w,h){if(!$('bleed').checked)return;x.save();x.strokeStyle='#c8aeb8';x.lineWidth=2;x.setLineDash([9,7]);x.strokeRect(24,24,w-48,h-48);x.restore()}
+async function aiConvert(){const fd=new FormData();fd.append('image',sourceFile);fd.append('style',$('style').value);fd.append('extra',$('promptExtra').value);setStatus('AI가 이미지를 라인아트로 변환하고 있습니다. 잠시 기다려 주세요.',true);const res=await fetch('/api/generate',{method:'POST',body:fd});let data={};try{data=await res.json()}catch{}if(!res.ok)throw new Error(data.error||'AI 변환에 실패했습니다.');const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=1200;c.height=Math.round(1200*100/148);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);const s=Math.min((c.width-72)/img.width,(c.height-72)/img.height),iw=img.width*s,ih=img.height*s;x.drawImage(img,(c.width-iw)/2,(c.height-ih)/2,iw,ih);drawBleed(x,c.width,c.height);showResult(c)};img.onerror=()=>{throw new Error('AI 결과 이미지를 읽지 못했습니다.')};img.src=data.image}
+$('convertBtn').onclick=async()=>{if(!sourceFile)return; $('convertBtn').disabled=true;try{if(mode==='free'){setStatus('브라우저에서 선화를 만들고 있습니다.',true);freeConvert()}else await aiConvert()}catch(e){setStatus(e.message);alert(e.message)}finally{$('convertBtn').disabled=false}};
+$('pngBtn').onclick=()=>{if(!resultCanvas)return;const a=document.createElement('a');a.download='postline-korea-lineart.png';a.href=resultCanvas.toDataURL('image/png');a.click()};
+$('pdfBtn').onclick=()=>{if(!resultCanvas)return;const data=resultCanvas.toDataURL('image/png');const win=window.open('','_blank');if(!win){alert('팝업을 허용한 뒤 다시 시도해 주세요.');return}win.document.write(`<html><head><title>POSTLINE 엽서 인쇄</title><style>@page{size:148mm 100mm;margin:0}html,body{margin:0;width:148mm;height:100mm}img{width:148mm;height:100mm;object-fit:contain;display:block}</style></head><body><img src="${data}" onload="setTimeout(()=>window.print(),300)"></body></html>`);win.document.close()};
+</script>
+</body></html>
